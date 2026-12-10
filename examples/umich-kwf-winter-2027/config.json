@@ -1,0 +1,56 @@
+{
+  "page_title": "Winter 2027 audit options",
+  "title": "Winter 2027: ten schedules that fit",
+  "intro": "Every option below is checked for overlaps, walk and bus time between buildings, the Tue/Thu 4:30 seminar, and the March trip. Spring break (Mar 6–14) covers most of the trip, so it costs only Thursday, March 4 and Friday, March 5.",
+  "term": {
+    "start": "2027-01-13",
+    "end": "2027-04-27",
+    "holidays": ["2027-01-18"],
+    "breaks": [{"name": "Spring break", "start": "2027-03-06", "end": "2027-03-14"}]
+  },
+  "away": [{"name": "Fellowship trip", "start": "2027-03-04", "end": "2027-03-14"}],
+  "days": ["MO", "TU", "WE", "TH", "FR"],
+  "day_window": ["08:00", "21:00"],
+  "halves": {
+    "split": "2027-03-10",
+    "labels": ["Before the trip · Jan 13–Mar 3", "After the break · Mar 15–Apr 27"],
+    "short": ["Before the trip", "After the break"]
+  },
+  "commitments": [
+    {"id": "KWF", "label": "KWF seminar", "days": "TU TH", "start": "16:30", "end": "19:00",
+     "place": "Wallace House", "bldg": "WALLACE", "zone": "C", "travel_from_zone": {"C": 25, "N": 35}}
+  ],
+  "alternatives": [["RCARTS360", "RCARTS369"], ["FTVM310a", "FTVM310b"]],
+  "lenses": [
+    {"id": "thesis", "label": "Thesis", "color": "#1f5aa6", "dark": "#5d95db"},
+    {"id": "skill", "label": "Skill or method", "color": "#0f7c74", "dark": "#3fb3a8"},
+    {"id": "making", "label": "Making (photo, audio, film, text)", "color": "#c2410c", "dark": "#f0763f"},
+    {"id": "curiosity", "label": "Curiosity", "color": "#7b3f8c", "dark": "#c08ad0"}
+  ],
+  "load_labels": {"Full": "Full", "Middle": "In between", "Minimum": "Minimum"},
+  "open_time": {"label": "Open time for training", "morning_if_first_after": "10:30", "afternoon_if_last_before": "14:00"},
+  "credits_note": "a typical full load is five courses",
+  "travel": {
+    "grace_min": 10,
+    "grace_label": "Michigan Time",
+    "unknown_gap": 30,
+    "zones": {
+      "C": {"name": "Central Campus", "within": 12},
+      "N": {"name": "North Campus", "within": 8, "say": "North Campus"}
+    },
+    "between": {"C|N": 30},
+    "pairs": [
+      ["NQ", "USB", 10], ["NQ", "WH", 8], ["NQ", "SSWB", 10], ["WH", "SSWB", 3], ["NQ", "BUS", 12],
+      ["BUS", "LAWQUAD", 4], ["BUS", "WEILL", 5], ["NQ", "EQ", 15], ["EQ", "SEB", 3], ["BUS", "SEB", 8],
+      ["NQ", "SEB", 14], ["WEILL", "LAWQUAD", 5], ["USB", "BUS", 12], ["MH", "NQ", 6], ["MH", "WH", 5],
+      ["MH", "BUS", 10], ["MH", "WEILL", 8]
+    ]
+  },
+  "notes": [
+    {"h": "The trip mostly falls in spring break", "p": "U-M's break runs Saturday, March 6 through Sunday, March 14, so the trip only costs Thursday, March 4 (Tue/Thu courses) and Friday, March 5 (Friday courses). Ross, Law and Social Work publish their own calendars; check those breaks before you commit."},
+    {"h": "Commute rules used", "p": "Central-to-Central walks take about 3 to 15 minutes; North-to-Central by bus about 30 minutes door to door. A transfer marked “tight” depends on Michigan Time (most classes start 10 minutes after the listed time; Ross lists real start times). The seminar is assumed to be at Wallace House, about 25 minutes from Central Campus and 35 from North."},
+    {"h": "Half-term pairs", "p": "Ross's Mon/Wed 2:10 slot holds ACC 711 until March 1 and BE 635 from March 16, so one slot gives you two courses. PUBPOL 583, IOE 201 and WRITING 201 all end by March 5. Use the toggle at the top to see both halves."},
+    {"h": "Purpose labels", "p": "Each course is sorted into thesis, skill or method, making, or curiosity. These are judgment calls. Change any of them in the table below and the colours update everywhere, including the checker."}
+  ],
+  "sources": "Sources: Atlas schedule export and course list; U-M Regents 2026–27 academic calendar (spring break). Walk and bus times are estimates."
+}

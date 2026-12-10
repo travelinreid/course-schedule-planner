@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course schedule options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a decision aid, dense and ordered
+   IDEA the registrar's printed week grid, one per candidate schedule, laid out like a contact sheet
+   PICTURE small week timetables side by side; click one to open it full size; a conflict checker with a live week
+   COLOUR deep blue header band, white page, yellow for highlights; course blocks coloured by purpose (set in config)
+   TYPE Barlow Condensed for times and titles, Barlow for text
+   LAYOUT header with key figures, contact sheet of weeks, the selected week beside its notes, checker, notes, table */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1420);--ink:light-dark(#10171f,#e8edf3);--mute:light-dark(#5b6672,#9aa7b5);--rule:light-dark(#dfe4ea,#243243);--panel:light-dark(#f4f6f9,#111d2b);--blue:#00274c;--maize:#ffcb05;--kwf:light-dark(#e9d98f,#5b4d12);--bad:#d23b2f;--warn:#d99a00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--maize);outline-offset:2px}
+.small{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff}
+.top h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+.top p{margin:10px 0 0;max-width:62ch;color:#d6e2f0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px 28px;margin-top:26px}
+.fg b{display:block;font:700 clamp(30px,4vw,40px)/1 "Barlow Condensed",sans-serif;color:var(--maize)}
+.fg span{font-size:14px;color:#c5d4e6}
+</style>
+<header class="band top"><div class="wrap">
+  <h1 id="h-title"></h1>
+  <p id="h-intro"></p>
+  <div class="figs" id="figs"></div>
+</div></header>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;flex-wrap:wrap}
+.seg button{flex:1 1 auto;border:0;background:transparent;padding:10px 14px;min-height:44px;cursor:pointer;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.seg:empty{display:none}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:14px}
+.card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--blue)}
+.card[aria-current=true]{border-color:var(--blue);box-shadow:0 0 0 2px var(--maize)}
+.card:focus-visible{outline:3px solid var(--maize)}
+.tag{font:600 13px/1.2 Barlow,sans-serif;color:var(--mute)}
+.card h3{font-size:21px;font-weight:600}
+.cl{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.35}
+.cl li{display:flex;gap:7px;align-items:baseline}
+.cl li.off{color:var(--mute);text-decoration:line-through}
+.cl i{flex:none;width:9px;height:9px;border-radius:2px;transform:translateY(-1px)}
+.nums{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mute)}
+.nums b{color:var(--ink);font-weight:600;white-space:nowrap}
+.kwpat{background:repeating-linear-gradient(135deg,var(--kwf) 0 4px,transparent 4px 8px);border:1px solid color-mix(in srgb,var(--kwf) 70%,var(--ink) 30%)}
+/* shared week grid */
+.wk{display:grid;gap:3px}
+.wk .dh{text-align:center;font:600 14px "Barlow Condensed",sans-serif;color:var(--ink)}
+.wk .tg{position:relative;font:500 12px "Barlow Condensed",sans-serif;color:var(--mute)}
+.wk .tg span{position:absolute;right:3px;transform:translateY(-50%)}
+.wk .dc{position:relative;border-radius:4px}
+.wb{position:absolute;border-radius:4px;padding:2px 4px;color:#fff;font-size:13px;line-height:1.15;overflow:hidden;transition:left .2s,width .2s}
+.wb b{display:block;font:600 14px/1.05 "Barlow Condensed",sans-serif;white-space:nowrap}
+.wb span{display:block;overflow:hidden;hyphens:auto}
+.wb.kw{color:var(--ink)}
+.wb.kw b{white-space:normal}
+.wb.ghost{background:color-mix(in srgb,var(--c) 18%,var(--bg));color:var(--ink);border:2px dashed var(--ink)}
+.wb.ghost em{display:block;font:700 12px/1.1 Barlow,sans-serif;font-style:normal;color:var(--bad);text-transform:none}
+.wb.ghost.out{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--bg))}
+.wb.ghost.tight{border-color:var(--warn)}
+.wb.hl{outline:3px solid var(--maize);outline-offset:-1px}
+.wb.fresh{animation:pop .45s ease-out}
+@keyframes pop{from{transform:scale(.85);opacity:.2}to{transform:none;opacity:1}}
+.wk.mini .dc{background:var(--panel)}
+.wk.mini .wb{padding:0;border-radius:3px}
+.wk.lined .dc{background:repeating-linear-gradient(to bottom,var(--rule) 0 1px,transparent 1px var(--hr))}
+</style>
+<section class="band"><div class="wrap">
+  <div class="bar">
+    <div class="seg halfseg" role="group" aria-label="Part of term"></div>
+    <div class="seg" role="group" aria-label="Load" id="loads"></div>
+  </div>
+  <div class="key" id="key"></div>
+  <div class="sheet" id="sheet"></div>
+</div></section>
+
+<style>
+.detail{background:var(--panel);border-top:1px solid var(--rule)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:18px}
+.bigbox{background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:10px}
+.side h3{font-size:22px;margin:22px 0 8px}
+.side h3:first-child{margin-top:0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.stats div{border-top:2px solid var(--blue);padding-top:6px}
+.stats b{display:block;font:700 28px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.stats span{font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--rule);background:var(--bg);border-radius:20px;padding:4px 10px;font-size:14px;white-space:nowrap}
+.flag{padding:8px 10px;border-left:3px solid var(--maize);background:var(--bg);margin:6px 0;font-size:15px}
+.flag.bad{border-color:var(--bad)}
+.btn{border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:8px;padding:9px 14px;min-height:44px;cursor:pointer;font-weight:600}
+.btn.ghostb{background:transparent;color:var(--ink);border-color:var(--rule)}
+.daylist{display:none}
+@media(max-width:760px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bigbox{display:none}.daylist{display:block}}
+.daylist h4{font:600 18px "Barlow Condensed",sans-serif;margin:14px 0 4px}
+.daylist div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.daylist time{font:600 17px "Barlow Condensed",sans-serif;white-space:nowrap}
+.daylist i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+</style>
+<section class="band detail" id="detail"><div class="wrap">
+  <span class="tag" id="d-tag"></span>
+  <h2 id="d-name" style="font-size:clamp(30px,4vw,44px);margin-top:6px"></h2>
+  <div class="dgrid">
+    <div><div class="bigbox" id="big"></div><div class="daylist" id="daylist"></div></div>
+    <div class="side">
+      <div class="stats" id="d-stats"></div>
+      <h3>Why this one</h3><p id="d-why" style="margin:0"></p>
+      <h3>Watch for</h3><div id="d-flags"></div>
+      <h3 id="d-win-h">Open time</h3><div class="chips" id="d-win"></div>
+      <h3>Courses you could add without a clash</h3><div class="chips" id="d-swaps"></div>
+      <p style="margin:14px 0 0"><button class="btn" id="d-try">Try additions in the conflict checker</button></p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.chk{border-top:1px solid var(--rule)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:14px}
+.ctl label{font-weight:600}
+.ctl select{font:inherit;font-size:16px;padding:8px 10px;min-height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);max-width:100%}
+.cgrid{display:grid;grid-template-columns:fit-content(780px) minmax(360px,1fr);gap:clamp(18px,2.5vw,32px);align-items:start;margin-top:16px}
+.cside{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto;border-radius:12px}
+@media(max-width:1100px){.cgrid{grid-template-columns:minmax(0,1fr)}.cside{position:static;order:-1;max-height:none}}
+.wkcard{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:12px}
+.wkhead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.wkhead h3{font-size:22px}
+.wkhead .seg button{padding:6px 10px;min-height:36px;font-size:14px}
+.wkcap{margin:8px 2px 0;font-size:14px;min-height:2.6em;color:var(--mute)}
+.wkcap b{color:var(--ink)}
+.mx-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:10px;background:var(--bg);width:fit-content;max-width:100%}
+.mx{border-collapse:separate;border-spacing:0;font-size:13px;table-layout:fixed}
+.mx col.l{width:12.5em}
+.mx col.c{width:25px}
+.mx th,.mx td{padding:0}
+.mx thead th{height:112px;vertical-align:bottom;padding-bottom:6px}
+.mx thead th button{writing-mode:vertical-rl;transform:rotate(180deg);font:600 13px "Barlow Condensed",sans-serif;white-space:nowrap}
+.mx th button{all:unset;cursor:pointer;display:block;padding:3px 4px;border-radius:4px}
+.mx th button:focus-visible{outline:3px solid var(--maize)}
+.mx tbody th{position:sticky;left:0;z-index:1;background:var(--bg);text-align:left;border-right:1px solid var(--rule);overflow:hidden}
+.mx tbody th button{display:flex;gap:6px;align-items:baseline;padding:4px 8px;width:100%;box-sizing:border-box;border-radius:0}
+.mx tbody th b{font:600 14px "Barlow Condensed",sans-serif;white-space:nowrap;flex:none}
+.mx tbody th i{flex:none}
+.mx tbody th span{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1 1 auto}
+.mx td{height:26px;text-align:center;border-bottom:1px solid color-mix(in srgb,var(--rule) 55%,transparent);cursor:pointer}
+.mx td.dg{background:var(--panel);cursor:default}
+.mx .gap td,.mx .gap th{border-top:2px solid var(--rule)}
+.mx .pin,.mx th.pin button{background:color-mix(in srgb,var(--maize) 38%,var(--bg))}
+.mx tr.out th span,.mx tr.out th b{color:var(--mute);text-decoration:line-through}
+.mx td.hot{outline:2px solid var(--ink);outline-offset:-2px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle}
+.d-bad{background:var(--bad)}.d-tight{background:none;border:2.5px solid var(--warn);width:11px;height:11px}.d-seq{background:none;border:2px dashed var(--mute);width:11px;height:11px}
+.why{min-height:3.2em;margin:10px 2px 0;font-size:15px}
+.sum h3{font-size:21px;margin:18px 0 6px}
+.sum ul{list-style:none;margin:0;padding:0}
+.sum li{padding:6px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.sum li small{display:block;color:var(--mute);font-size:14px}
+.pick{all:unset;cursor:pointer;border:1px solid var(--rule);background:var(--bg);border-radius:20px;padding:5px 10px;font-size:14px;margin:0 6px 6px 0;display:inline-flex;gap:6px;align-items:center}
+.pick:hover{border-color:var(--blue)}
+.pick:focus-visible{outline:3px solid var(--maize)}
+.pick.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.pick i{width:9px;height:9px;border-radius:2px;flex:none}
+#mx-pinned .pick{font-size:13px;padding:3px 9px;margin:0 4px 4px 0}
+#mx-pinned h3{font-size:18px}
+.pinstats{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-top:8px}
+.pinstats b{color:var(--ink)}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 28px;margin-top:20px}
+</style>
+<section class="band chk" id="checker"><div class="wrap">
+  <h2 style="font-size:clamp(30px,4vw,40px)">Conflict checker</h2>
+  <p style="margin:8px 0 0;max-width:70ch">Pin a course to see what it rules out: click a name in the matrix or any course chip. Pin several, or start from one of the mixes, to see what you could still add. Your week updates beside the matrix. Hover over a course to see a dashed preview of where it would land (red if it clashes). Click any dot for the reason.</p>
+  <div class="ctl">
+    <label for="mx-start">Start from</label>
+    <select id="mx-start"></select>
+    <button class="btn ghostb" id="mx-clear">Clear pins</button>
+  </div>
+  <div class="key" style="margin-top:12px"><span><i class="dot d-bad"></i>Clash: overlapping times, no way to get there in time, or two sections of one course</span><span><i class="dot d-tight"></i>Tight transfer</span><span><i class="dot d-seq"></i>Same slot, different part of term</span></div>
+  <div class="cgrid">
+    <div>
+      <div class="mx-wrap"><table class="mx" id="mx"></table></div>
+      <p class="why" id="mx-why" aria-live="polite"></p>
+      <div class="sum lists" id="mx-sum"></div>
+    </div>
+    <aside class="cside"><div class="wkcard">
+      <div class="wkhead"><h3>Your week</h3><div class="seg halfseg mini" role="group" aria-label="Part of term"></div></div>
+      <div id="wk"></div>
+      <p class="wkcap" id="wk-cap" aria-live="polite"></p>
+      <div class="sum" id="mx-pinned"></div>
+    </div></aside>
+  </div>
+</div></section>
+
+<style>
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px 36px;margin-top:16px}
+.notes div{border-top:1px solid var(--rule);padding-top:10px}
+.notes h3{font-size:20px;margin-bottom:4px}
+.notes p{margin:0;font-size:15.5px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
+.tbl th{text-align:left;font:600 14px Barlow,sans-serif;color:var(--mute);border-bottom:2px solid var(--rule);padding:8px 6px}
+.tbl td{border-bottom:1px solid var(--rule);padding:8px 6px;vertical-align:top}
+.tbl td.t{white-space:nowrap}
+.tbl td:nth-child(2){min-width:15em}
+.tbl select{font:inherit;font-size:16px;padding:6px 8px;min-height:40px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.tbl{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:none}.tbl td.t{white-space:normal}}
+</style>
+<section class="band"><div class="wrap">
+  <h2 style="font-size:34px">What shapes every option</h2>
+  <div class="notes" id="notes"></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 style="font-size:34px">Every course on the shortlist</h2>
+  <p class="small" style="margin:6px 0 0">“Clashes with” lists only true overlaps, transfers that can't be made in time, and alternative sections.</p>
+  <div class="scroll"><table class="tbl stack" id="tbl"><thead><tr><th>Course</th><th>Title</th><th>When</th><th>Where</th><th>Term</th><th>Purpose</th><th>Clashes with</th><th>In options</th></tr></thead><tbody></tbody></table></div>
+  <p class="small" id="sources"></p>
+</div></section>
+
+<script>
+{
+const DATA = /*DATA*/;
+const CFG = DATA.config, C = DATA.courses, O = DATA.options, K = DATA.commitments;
+const MX = DATA.matrix, MO = MX.order, P = MX.pairs;
+const DAYS = CFG.days || ['MO','TU','WE','TH','FR'];
+const DNAME = {MO:'Mon',TU:'Tue',WE:'Wed',TH:'Thu',FR:'Fri',SA:'Sat',SU:'Sun'};
+const DN = DAYS.map(d=>DNAME[d]);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mm = h => { const [a,b] = h.split(':').map(Number); return a*60+b; };
+const fmt = h => { let [a,b] = h.split(':').map(Number); a = a>12?a-12:a; return b? `${a}:${String(b).padStart(2,'0')}` : `${a}`; };
+const md = s => `${+s.slice(5,7)}/${+s.slice(8)}`;
+const W = CFG.day_window || ['08:00','19:00'];
+const T0 = mm(W[0]), T1 = mm(W[1]), NH = (T1-T0)/60;
+const top = h => ((mm(h)-T0)/(T1-T0)*100).toFixed(2)+'%';
+const ht = (a,b) => ((mm(b)-mm(a))/(T1-T0)*100).toFixed(2)+'%';
+const HALVES = CFG.halves && CFG.halves.split ? CFG.halves : null;
+const LOADL = CFG.load_labels || {};
+const ll = l => LOADL[l] || l;
+const lensKey = 'csp-lens-' + (CFG.page_title || 'x');
+
+// purpose colours from config
+const LENS = CFG.lenses && CFG.lenses.length ? CFG.lenses : [{id:'course',label:'Course',color:'#1f5aa6',dark:'#5d95db'}];
+LENS.forEach(l => document.documentElement.style.setProperty('--l-'+l.id, `light-dark(${l.color}, ${l.dark||l.color})`));
+let lens = {}; try { lens = JSON.parse(localStorage.getItem(lensKey)||'{}'); } catch(e) {}
+const L = id => lens[id] || C[id].lens || LENS[0].id;
+const COL = id => `var(--l-${L(id)})`;
+let half = HALVES ? 'A' : 'full', load = 'All', cur = O.length ? O[Math.min(3,O.length-1)].key : null;
+const inHalf = c => c.half==='full' || half==='full' || c.half===half;
+const sc = id => C[id].code;
+const meetsOn = (c,d) => c.meetings.filter(m=>m.days.includes(d));
+const whenTxt = c => c.meetings.map(m=>`${m.days.map(d=>DNAME[d]).join('/')} ${fmt(m.start)}–${fmt(m.end)}`).join('; ');
+const termTxt = c => c.half==='A' ? 'To '+md(c.until) : c.half==='B' ? 'From '+md(c.first) : 'Full term';
+
+// ---- header, key, notes, sources
+document.getElementById('h-title').textContent = CFG.title || 'Schedule options';
+document.getElementById('h-intro').textContent = CFG.intro || '';
+const clashN = Object.values(P).filter(p=>p[0]==='bad').length/2;
+const figs = [[MO.length,'usable courses on the shortlist'],[O.length,'schedules that clear every constraint']];
+if((CFG.away||[]).length) figs.push([DATA.days_lost, 'class days inside time away']);
+figs.push([clashN,'pairs of courses that clash (try the checker)']);
+document.getElementById('figs').innerHTML = figs.map(([n,t])=>`<div class="fg"><b>${n}</b><span>${esc(t)}</span></div>`).join('');
+document.getElementById('key').innerHTML = LENS.map(l=>`<span><i style="background:var(--l-${l.id})"></i>${esc(l.label)}</span>`).join('') + K.map(k=>`<span><i class="kwpat"></i>${esc(k.label)}</span>`).join('');
+const blocked = Object.values(C).filter(c=>c.blocked);
+const notes = (CFG.notes||[]).slice();
+if(blocked.length) notes.unshift({h: blocked.length===1? 'One course is out' : `${blocked.length} courses are out`, p: blocked.map(c=>`${c.code}: ${c.blocked}.`).join(' ') + ' No option uses ' + (blocked.length===1?'it':'them') + ', and the checker leaves ' + (blocked.length===1?'it':'them') + ' out.'});
+document.getElementById('notes').innerHTML = notes.map(n=>`<div><h3>${esc(n.h)}</h3><p>${esc(n.p)}</p></div>`).join('');
+document.getElementById('sources').textContent = CFG.sources || '';
+document.getElementById('d-win-h').textContent = (CFG.open_time||{}).label || 'Open time';
+document.querySelectorAll('.halfseg').forEach(s=>{
+  if(!HALVES){ s.style.display='none'; return; }
+  const lab = s.classList.contains('mini') ? (HALVES.short||HALVES.labels) : HALVES.labels;
+  s.innerHTML = ['A','B'].map((h,i)=>`<button data-h="${h}" aria-pressed="${h===half}">${esc(lab[i])}</button>`).join('');
+});
+
+// ---- shared week grid
+function lanes(items){
+  items.sort((x,y)=>mm(x.s)-mm(y.s)||mm(y.e)-mm(x.e));
+  let cl=[], end=-1;
+  const flush=()=>{ const ln=[]; cl.forEach(it=>{ let k=ln.findIndex(e=>e<=mm(it.s)); if(k<0){k=ln.length;ln.push(0);} ln[k]=mm(it.e); it.k=k; }); cl.forEach(it=>it.n=ln.length); cl=[]; };
+  items.forEach(it=>{ if(mm(it.s)>=end && cl.length) flush(); cl.push(it); end=Math.max(end,mm(it.e)); });
+  if(cl.length) flush();
+  return items;
+}
+// opts: h (px), mode 'mini'|'full'|'compact', ghosts [], hl [], fresh id, status fn
+function week(ids, o){
+  o = Object.assign({ghosts:[], hl:[], fresh:null}, o);
+  const mini = o.mode==='mini', gut = !mini;
+  let g = `<div class="wk ${mini?'mini':'lined'}" style="grid-template-columns:${gut?'30px ':''}repeat(${DAYS.length},minmax(0,1fr));--hr:calc(${o.h}px/${NH})">`;
+  if(!mini) g += (gut?'<div></div>':'') + DN.map(d=>`<div class="dh">${d}</div>`).join('');
+  if(gut) g += `<div class="tg" style="height:${o.h}px">${Array.from({length:NH+1},(_,i)=>{ const hr=Math.floor(T0/60)+i; return `<span style="top:${(i/NH*100).toFixed(2)}%">${((hr+11)%12)+1}</span>`; }).join('')}</div>`;
+  g += DAYS.map(d=>{
+    const items = [];
+    ids.filter(i=>inHalf(C[i])).forEach(i=>meetsOn(C[i],d).forEach(m=>items.push({id:i,m,s:m.start,e:m.end,t:'pin'})));
+    o.ghosts.filter(i=>!ids.includes(i) && inHalf(C[i])).forEach(i=>meetsOn(C[i],d).forEach(m=>items.push({id:i,m,s:m.start,e:m.end,t:'ghost'})));
+    K.filter(k=>k.days.includes(d)).forEach(k=>items.push({cm:k,s:k.start,e:k.end,t:'kw'}));
+    return `<div class="dc" style="height:${o.h}px">${lanes(items).map(it=>{
+      const pos = `top:${top(it.s)};height:${ht(it.s,it.e)};left:calc(${(it.k/it.n*100).toFixed(2)}% + 1px);width:calc(${(100/it.n).toFixed(2)}% - 2px)`;
+      if(it.t==='kw') return `<div class="wb kw kwpat" style="${pos}" title="${esc(it.cm.label)}">${mini?'':`<b>${esc(it.cm.label)}</b>`}</div>`;
+      const c = C[it.id];
+      if(mini) return `<div class="wb" style="${pos};background:${COL(it.id)}" title="${esc(c.code)}"></div>`;
+      const st = it.t==='ghost' && o.status ? o.status(it.id).s : '';
+      const cls = it.t==='ghost' ? `ghost ${st==='out'?'out':st==='tight'?'tight':''}` : `${o.hl.includes(it.id)?'hl':''} ${o.fresh===it.id?'fresh':''}`;
+      const bg = it.t==='ghost' ? `--c:${COL(it.id)}` : `background:${COL(it.id)}`;
+      const code = o.mode==='compact' ? esc(c.code).replace(/ (?=\S+$)/,'<br>') : esc(c.code);
+      const extra = o.mode==='full' ? `${fmt(it.m.start)}–${fmt(it.m.end)}${it.m.bldg?' · '+esc(it.m.bldg):''}${c.half!=='full'?'<br>'+esc(termTxt(c)):''}` : '';
+      return `<div class="wb ${cls}" style="${pos};${bg}" title="${esc(c.code+': '+c.title+', '+fmt(it.m.start)+'–'+fmt(it.m.end)+(it.m.place?', '+it.m.place:''))}">${st==='out'?'<em>Clash</em>':st==='tight'?'<em style="color:var(--ink)">Tight</em>':''}<b>${code}</b><span${o.mode==='full'?' style="font-weight:600"':''}>${esc(c.short)}</span>${extra}</div>`;
+    }).join('')}</div>`;
+  }).join('');
+  return g + '</div>' + (mini? `<div class="wk" style="grid-template-columns:repeat(${DAYS.length},minmax(0,1fr))">${DN.map(d=>`<span class="small" style="text-align:center">${d}</span>`).join('')}</div>` : '');
+}
+
+// ---- contact sheet + detail
+const hrs = o => half==='B' ? o.stats.hrsB : o.stats.hrsA;
+const credTxt = s => `${+s.credits.toFixed(2)}${s.credits_unknown? ' + '+s.credits_unknown+' unlisted':''}`;
+function drawSheet(){
+  const loads = [...new Set(O.map(o=>o.load))];
+  document.getElementById('loads').innerHTML = loads.length>1 ? ['All',...loads].map(l=>`<button data-l="${esc(l)}" aria-pressed="${l===load}">${esc(l==='All'?'All':ll(l))}</button>`).join('') : '';
+  document.getElementById('sheet').innerHTML = O.filter(o=>load==='All'||o.load===load).map(o=>`<button class="card" data-k="${esc(o.key)}" aria-current="${o.key===cur}"><span class="tag">${o.load?esc(ll(o.load))+' load · ':''}${o.ids.length} courses · ${credTxt(o.stats)} credits</span><h3>${esc(o.name)}</h3>${week(o.ids,{h:150,mode:'mini'})}<ul class="cl">${o.ids.map(i=>`<li${inHalf(C[i])?'':' class="off"'}><i style="background:${COL(i)}"></i>${esc(C[i].short)}</li>`).join('')}</ul><div class="nums"><span><b>${hrs(o)} h</b> a week</span><span><b>${o.stats.free.length}</b> free day${o.stats.free.length===1?'':'s'}</span><span><b>${o.stats.schools.length}</b> school${o.stats.schools.length===1?'':'s'}</span></div></button>`).join('');
+}
+function drawDetail(){
+  const o = O.find(x=>x.key===cur);
+  if(!o){ document.getElementById('detail').style.display='none'; return; }
+  const cs = o.ids.map(i=>C[i]), st = o.stats;
+  document.getElementById('d-tag').textContent = o.load ? ll(o.load)+' load' : '';
+  document.getElementById('d-name').textContent = o.name;
+  document.getElementById('big').innerHTML = week(o.ids,{h:620,mode:'full'});
+  document.getElementById('daylist').innerHTML = DAYS.map((d,i)=>{
+    const rows = [];
+    cs.filter(inHalf).forEach(c=>meetsOn(c,d).forEach(m=>rows.push([m.start,`<div><time>${fmt(m.start)}–${fmt(m.end)}</time><span><i style="background:${COL(c.id)}"></i><b>${esc(c.short)}</b> · ${esc(c.code)} · ${esc(m.place)}</span></div>`])));
+    K.filter(k=>k.days.includes(d)).forEach(k=>rows.push([k.start,`<div><time>${fmt(k.start)}</time><span>${esc(k.label)}</span></div>`]));
+    rows.sort((a,b)=>mm(a[0])-mm(b[0]));
+    return `<h4>${DN[i]}</h4>${rows.map(r=>r[1]).join('') || '<div><time>–</time><span>Free</span></div>'}`;
+  }).join('');
+  const box = [
+    st.hrsA===st.hrsB || !HALVES ? [`${st.hrsA} h`,'class hours a week'] : [`${st.hrsA} → ${st.hrsB} h`,'class hours a week, '+(HALVES.short||['first','second']).join(' → ').toLowerCase()],
+    [credTxt(st),'credits'+(CFG.credits_note?' ('+CFG.credits_note+')':'')],
+    [st.schools.length, 'schools: '+(st.schools.join(', ')||'—')],
+  ];
+  if((CFG.away||[]).length) box.push([st.missed,'sessions lost to time away']);
+  else box.push([st.free.length,'free weekdays']);
+  document.getElementById('d-stats').innerHTML = box.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  document.getElementById('d-why').textContent = o.why || '';
+  document.getElementById('d-flags').innerHTML = o.flags.map(([l,t])=>`<div class="flag ${l}">${esc(t)}</div>`).join('') || '<div class="flag">No tight transfers.</div>';
+  document.getElementById('d-win').innerHTML = o.windows.map(w=>`<span class="chip">${esc(w)}</span>`).join('') || '<span class="small">None.</span>';
+  document.getElementById('d-swaps').innerHTML = o.swaps.map(i=>`<span class="chip"><i style="display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;background:${COL(i)}"></i>${esc(C[i].code)} ${esc(C[i].short)}</span>`).join('') || '<span class="small">Nothing else fits.</span>';
+}
+
+// ---- table
+function drawTable(){
+  const rows = MO.concat(Object.keys(C).filter(i=>C[i].blocked));
+  document.querySelector('#tbl tbody').innerHTML = rows.map(i=>{ const c=C[i]; return `<tr${c.blocked?' style="opacity:.6"':''}><td data-l="Course" class="t"><b>${esc(c.code)}</b></td><td data-l="Title">${esc(c.title)}<div class="small">${[c.school,c.instructor,c.credits==null?'credits not listed':c.credits+' cr',c.note].filter(Boolean).map(esc).join(' · ')}</div></td><td data-l="When" class="t">${esc(whenTxt(c))}</td><td data-l="Where">${esc([...new Set(c.meetings.map(m=>m.place))].join('; '))}</td><td data-l="Term" class="t">${esc(termTxt(c))}</td><td data-l="Purpose"><select data-id="${esc(i)}" aria-label="Purpose of ${esc(c.code)}">${LENS.map(l=>`<option value="${esc(l.id)}"${L(i)===l.id?' selected':''}>${esc(l.label)}</option>`).join('')}</select></td><td data-l="Clashes with" class="small">${c.blocked?esc(c.blocked):esc(c.conflicts.join(', '))||'—'}</td><td data-l="In options" class="small">${esc(c.used.join('; '))||'—'}</td></tr>`; }).join('');
+}
+
+// ---- conflict checker
+let pins = new Set(), preview = [], fresh = null;
+const rel = (a,b) => P[a+'|'+b];
+const DOTC = {bad:'d-bad', tight:'d-tight', seq:'d-seq'};
+const pattern = id => C[id].meetings[0].days.join(' ');
+document.getElementById('mx-start').innerHTML = '<option value="">Nothing pinned</option>' + O.map(o=>`<option value="${esc(o.key)}">${esc(o.name)}${o.load?' ('+esc(ll(o.load)).toLowerCase()+')':''}</option>`).join('');
+function status(id){
+  if(pins.has(id)) return {s:'pin'};
+  const bad=[], tight=[];
+  pins.forEach(p=>{ const r=rel(id,p); if(r&&r[0]==='bad') bad.push([p,r[1]]); else if(r&&r[0]==='tight') tight.push([p,r[1]]); });
+  return bad.length? {s:'out',why:bad} : tight.length? {s:'tight',why:tight} : {s:'fits'};
+}
+const chip = (id,on) => `<button class="pick${on?' on':''}" data-pin="${esc(id)}"><i style="background:${COL(id)}"></i>${esc(sc(id))} ${esc(C[id].short)}</button>`;
+function drawMx(){
+  const head = '<colgroup><col class="l">' + MO.map(()=>'<col class="c">').join('') + '</colgroup><thead><tr><th></th>' + MO.map(id=>`<th class="${pins.has(id)?'pin':''}"><button data-pin="${esc(id)}" title="${esc(C[id].code+': '+C[id].title)}">${esc(sc(id))}</button></th>`).join('') + '</tr></thead>';
+  const body = MO.map((r,ri)=>{
+    const st = status(r), gap = ri>0 && pattern(MO[ri-1])!==pattern(r);
+    const cells = MO.map(c=>{
+      if(c===r) return '<td class="dg"></td>';
+      const x = rel(r,c), pin = pins.has(r)||pins.has(c);
+      return `<td class="${pin?'pin':''}" data-r="${esc(r)}" data-c="${esc(c)}" ${x?`aria-label="${esc(x[1])}"`:''}>${x?`<i class="dot ${DOTC[x[0]]}"></i>`:''}</td>`;
+    }).join('');
+    return `<tr class="${gap?'gap ':''}${st.s==='out'?'out':''}"><th class="${pins.has(r)?'pin':''}"><button data-pin="${esc(r)}" aria-pressed="${pins.has(r)}" title="${esc(C[r].code+': '+C[r].title)}"><i class="dot" style="width:9px;height:9px;border-radius:2px;background:${COL(r)}"></i><b>${esc(sc(r))}</b><span>${esc(C[r].short)}</span></button></th>${cells}</tr>`;
+  }).join('');
+  document.getElementById('mx').style.width = `calc(12.5em + ${MO.length} * 25px)`;
+  document.getElementById('mx').innerHTML = head + '<tbody>' + body + '</tbody>';
+}
+const touch = matchMedia('(hover: none)').matches;
+function drawWeek(){
+  document.getElementById('wk').innerHTML = week([...pins], {h:380, mode:'compact', ghosts:preview, hl:preview, fresh, status});
+  fresh = null;
+  const cap = document.getElementById('wk-cap'), other = [...pins].filter(i=>!inHalf(C[i]));
+  const note = other.length? ` Not shown in this part of the term: ${other.map(i=>`${sc(i)} (${termTxt(C[i]).toLowerCase()})`).join(', ')}.` : '';
+  const pv = preview.filter(i=>!pins.has(i));
+  if(pv.length===1){
+    const s = status(pv[0]), c = C[pv[0]];
+    const v = s.s==='out'? `<b style="color:var(--bad)">ruled out.</b> ${esc(s.why[0][1])}` : s.s==='tight'? `<b>fits, but tight.</b> ${esc(s.why[0][1])}` : `<b>fits.</b>`;
+    cap.innerHTML = `Previewing ${esc(sc(pv[0]))} ${esc(c.short)}${inHalf(c)?'':' (meets in the other part of the term)'}: ${v}`;
+  } else if(pv.length===2){
+    cap.innerHTML = `Previewing ${pv.map(i=>esc(sc(i))).join(' and ')}.`;
+  } else {
+    cap.innerHTML = (touch ? (pins.size? 'Tap any course name or chip to pin or unpin it.' : 'Tap a course name to pin it.') : (pins.size? 'Hover over any course name, chip or dot to preview where it would land. Click to pin or unpin.' : 'Pin a course to start. Hover over a name to preview it first.')) + esc(note);
+  }
+}
+function drawPinned(){
+  const ids = [...pins], el = document.getElementById('mx-pinned');
+  if(!ids.length){ el.innerHTML = ''; return; }
+  const cs = ids.map(i=>C[i]);
+  const cr = +cs.reduce((s,c)=>s+(c.credits||0),0).toFixed(2), unk = cs.filter(c=>c.credits==null).length;
+  const hA = cs.filter(c=>c.half!=='B').reduce((s,c)=>s+c.hrs_wk,0), hB = cs.filter(c=>c.half!=='A').reduce((s,c)=>s+c.hrs_wk,0);
+  const diff = HALVES && Math.abs(hA-hB)>.05;
+  const pinClash = [];
+  ids.forEach((a,i)=>ids.slice(i+1).forEach(b=>{ const r=rel(a,b); if(r&&r[0]!=='seq') pinClash.push(r); }));
+  el.innerHTML = `<h3 style="margin-top:6px">Pinned (${ids.length})</h3><div>${ids.map(i=>chip(i,true)).join('')}</div>` +
+    `<div class="pinstats"><span><b>${cr}${unk?' + '+unk+' unlisted':''}</b> credits</span><span><b>${+hA.toFixed(1)}${diff?' → '+(+hB.toFixed(1)):''} h</b> a week</span></div>` +
+    (pinClash.length? `<ul style="margin-top:8px">${pinClash.map(r=>`<li><span class="dot ${DOTC[r[0]]}" style="margin-right:6px"></span>${esc(r[1])}</li>`).join('')}</ul>`:'');
+}
+function drawSum(){
+  const el = document.getElementById('mx-sum');
+  if(!pins.size){ el.innerHTML = `<div><h3>Every course</h3><div>${MO.map(id=>chip(id,false)).join('')}</div></div>`; return; }
+  const groups = {out:[],tight:[],fits:[]};
+  MO.filter(i=>!pins.has(i)).forEach(i=>{ const s=status(i); groups[s.s].push([i,s.why]); });
+  const li = ([i,w]) => `<li><button class="pick" data-pin="${esc(i)}" style="margin:0 0 4px"><i style="background:${COL(i)}"></i>${esc(sc(i))} ${esc(C[i].short)}</button><small>${w.map(x=>esc(x[1])).join(' · ')}</small></li>`;
+  el.innerHTML =
+    `<div><h3>Still fits (${groups.fits.length})</h3><div>${groups.fits.map(([i])=>chip(i,false)).join('') || '<span class="small">Nothing else fits.</span>'}</div>` +
+    (groups.tight.length? `<h3>Fits, but tight (${groups.tight.length})</h3><ul>${groups.tight.map(li).join('')}</ul>`:'') + `</div>` +
+    `<div><h3>Ruled out (${groups.out.length})</h3><ul>${groups.out.map(li).join('') || '<li class="small">Nothing ruled out.</li>'}</ul></div>`;
+}
+function drawChk(){ drawMx(); drawWeek(); drawPinned(); drawSum(); }
+function toggle(id){ if(pins.has(id)) pins.delete(id); else { pins.add(id); fresh=id; } preview=[]; document.getElementById('mx-start').value=''; drawChk(); }
+function setPreview(ids){ if(ids.join()===preview.join()) return; preview=ids; drawWeek(); }
+const chkEl = document.getElementById('checker');
+const pvFrom = el => { const p=el.closest('[data-pin]'); if(p) return [p.dataset.pin]; const td=el.closest('td[data-r]'); return td? [td.dataset.r, td.dataset.c] : []; };
+chkEl.addEventListener('pointerover', e=>{ if(e.pointerType==='touch' || e.target.closest('.wk')) return; setPreview(pvFrom(e.target)); });
+chkEl.addEventListener('pointerleave', ()=>setPreview([]));
+chkEl.addEventListener('focusin', e=>setPreview(pvFrom(e.target)));
+chkEl.addEventListener('click', e=>{
+  const p = e.target.closest('[data-pin]'); if(p){ toggle(p.dataset.pin); return; }
+  const td = e.target.closest('td[data-r]'); if(!td) return;
+  document.querySelectorAll('#mx td.hot').forEach(x=>x.classList.remove('hot')); td.classList.add('hot');
+  const a=td.dataset.r, b=td.dataset.c, r=rel(a,b);
+  document.getElementById('mx-why').textContent = `${C[a].code} ${C[a].short} × ${C[b].code} ${C[b].short}: ` + (r? r[1] : 'No conflict. They don’t share a day, or there’s enough time between them.');
+});
+document.getElementById('mx-why').textContent = 'Rows and columns are grouped by meeting days, so clashes cluster.' + (blocked.length? ' Courses that run into a fixed commitment are left out.' : '');
+document.getElementById('mx-start').addEventListener('change', e=>{ const o=O.find(x=>x.key===e.target.value); pins = new Set(o? o.ids : []); drawChk(); e.target.value = o? o.key : ''; });
+document.getElementById('mx-clear').addEventListener('click', ()=>{ pins.clear(); document.getElementById('mx-start').value=''; drawChk(); });
+document.getElementById('d-try').addEventListener('click', ()=>{ const o=O.find(x=>x.key===cur); if(!o) return; pins=new Set(o.ids); drawChk(); document.getElementById('mx-start').value=o.key; chkEl.scrollIntoView({behavior:'smooth',block:'start'}); });
+
+// ---- wiring
+function all(){ drawSheet(); drawDetail(); drawChk(); }
+function setHalf(h){ half=h; document.querySelectorAll('.halfseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===h)); all(); }
+document.querySelectorAll('.halfseg').forEach(s=>s.addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) setHalf(b.dataset.h); }));
+document.getElementById('sheet').addEventListener('click', e=>{ const b=e.target.closest('.card'); if(!b) return; cur=b.dataset.k; all(); document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'start'}); });
+document.getElementById('loads').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; load=b.dataset.l; drawSheet(); });
+document.getElementById('tbl').addEventListener('change', e=>{ const s=e.target.closest('select'); if(!s) return; lens[s.dataset.id]=s.value; try{localStorage.setItem(lensKey,JSON.stringify(lens));}catch(err){} all(); });
+drawTable(); all();
+}
+</script>
+</body>
+</html>

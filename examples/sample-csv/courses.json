@@ -1,0 +1,188 @@
+[
+ {
+  "id": "STAT220",
+  "code": "STAT 220",
+  "title": "Introduction to Statistics",
+  "short": "Intro Statistics",
+  "credits": 4,
+  "instructor": "",
+  "school": "Arts & Sciences",
+  "lens": "core",
+  "meetings": [
+   {
+    "days": "MO WE FR",
+    "start": "09:00",
+    "end": "09:50",
+    "place": "Lecture Hall 1",
+    "bldg": "LH",
+    "zone": "east"
+   },
+   {
+    "days": "TU",
+    "start": "14:00",
+    "end": "14:50",
+    "place": "Math 104",
+    "bldg": "MATH",
+    "zone": "east"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "ENG305",
+  "code": "ENG 305",
+  "title": "Writing for Public Audiences",
+  "short": "Public Writing",
+  "credits": 3,
+  "instructor": "",
+  "school": "Arts & Sciences",
+  "lens": "skill",
+  "meetings": [
+   {
+    "days": "TU TH",
+    "start": "11:00",
+    "end": "12:15",
+    "place": "Humanities 210",
+    "bldg": "HUM",
+    "zone": "east"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "CS110",
+  "code": "CS 110",
+  "title": "Programming for Everyone",
+  "short": "Programming",
+  "credits": 3,
+  "instructor": "",
+  "school": "Engineering",
+  "lens": "skill",
+  "meetings": [
+   {
+    "days": "MO WE",
+    "start": "13:00",
+    "end": "14:15",
+    "place": "Engineering 2",
+    "bldg": "ENG",
+    "zone": "west"
+   },
+   {
+    "days": "FR",
+    "start": "13:00",
+    "end": "14:50",
+    "place": "Computer Lab C",
+    "bldg": "LAB",
+    "zone": "west"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "ART150A",
+  "code": "ART 150-A",
+  "title": "Drawing I",
+  "short": "Drawing I (Mon/Wed)",
+  "credits": 3,
+  "instructor": "",
+  "school": "School of Art",
+  "lens": "interest",
+  "meetings": [
+   {
+    "days": "MO WE",
+    "start": "15:00",
+    "end": "17:50",
+    "place": "Art Building 3",
+    "bldg": "ART",
+    "zone": "west"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "ART150B",
+  "code": "ART 150-B",
+  "title": "Drawing I",
+  "short": "Drawing I (Tue/Thu)",
+  "credits": 3,
+  "instructor": "",
+  "school": "School of Art",
+  "lens": "interest",
+  "meetings": [
+   {
+    "days": "TU TH",
+    "start": "09:00",
+    "end": "11:50",
+    "place": "Art Building 3",
+    "bldg": "ART",
+    "zone": "west"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "ECON201",
+  "code": "ECON 201",
+  "title": "Principles of Microeconomics",
+  "short": "Microeconomics",
+  "credits": 3,
+  "instructor": "",
+  "school": "Arts & Sciences",
+  "lens": "core",
+  "meetings": [
+   {
+    "days": "TU TH",
+    "start": "09:30",
+    "end": "10:45",
+    "place": "Social Sciences 1",
+    "bldg": "SOC",
+    "zone": "east"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "KIN140",
+  "code": "KIN 140",
+  "title": "Climbing",
+  "short": "Climbing",
+  "credits": 1,
+  "instructor": "",
+  "school": "Kinesiology",
+  "lens": "interest",
+  "meetings": [
+   {
+    "days": "WE",
+    "start": "19:30",
+    "end": "21:00",
+    "place": "Rec Center",
+    "bldg": "REC",
+    "zone": "west"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "JOUR300",
+  "code": "JOUR 300",
+  "title": "Data Journalism",
+  "short": "Data Journalism",
+  "credits": 3,
+  "instructor": "",
+  "school": "Journalism",
+  "lens": "skill",
+  "first": "2027-01-13",
+  "until": "2027-03-05",
+  "meetings": [
+   {
+    "days": "TH",
+    "start": "18:00",
+    "end": "20:45",
+    "place": "Media Center 5",
+    "bldg": "MEDIA",
+    "zone": "east"
+   }
+  ],
+  "note": "first half of term"
+ }
+]

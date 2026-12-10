@@ -1,0 +1,119 @@
+[
+ {
+  "key": "thesis",
+  "load": "Full",
+  "name": "The thesis-and-toolkit semester",
+  "ids": [
+   "COMM458",
+   "PSYCH711",
+   "ACC711",
+   "BE635",
+   "SW661",
+   "ENVIRON434"
+  ],
+  "why": "The most research-forward mix. Questionnaire Design and Evaluation is a graduate survey-methods seminar. Behavioral Economics and Behavioral Operations picks up after the break in the same Ross slot that holds Financial Statement Analysis before it. Budgeting and Fiscal Management covers running a nonprofit's money. Documentary Journalism and the remote US–Colombia podcast seminar keep a making thread going. Tuesdays are long (remote 9 to noon, then 1 to 3:30, then the 4:30 seminar), and Mon/Wed run 11:30 to 4:30. Thursday is free."
+ },
+ {
+  "key": "survey",
+  "load": "Full",
+  "name": "The broad survey, round two",
+  "ids": [
+   "URP580",
+   "LAW417",
+   "EDUC626",
+   "ENVIRON434",
+   "SW661"
+  ],
+  "why": "One course per school, five schools: Taubman (Metropolitan Growth and Governance), Law (Jurisprudence and Legal Theory), Marsal (Principles of Software Design for Learning), the Program in the Environment (the remote US–Colombia podcast seminar), and Social Work (Budgeting and Fiscal Management). Thursday stays clear. Monday runs to 6:30 and Wednesday to 7:00. Law and Social Work keep their own calendars, so confirm their spring breaks."
+ },
+ {
+  "key": "doc",
+  "load": "Full",
+  "name": "The documentary semester",
+  "ids": [
+   "COMM458",
+   "ARTDES430",
+   "ANTHRCUL459",
+   "ENVIRON434",
+   "FTVM404"
+  ],
+  "why": "Goes deep on one craft from five angles: documentary journalism on screen, advanced documentary photography, ethnographic filmmaking, podcast creation, and an indie film lab. Every course makes something, so expect real production time outside class, plus two trips a week to North Campus. The Indie Lab II is the second part of a sequence, so ask whether the instructor will take someone who skipped part one."
+ },
+ {
+  "key": "balanced",
+  "load": "Middle",
+  "name": "One for the head, one for the hands, one for the toolkit",
+  "ids": [
+   "COMM458",
+   "PSYCH711",
+   "ARTDES430"
+  ],
+  "why": "One course for each purpose, and the lightest week that still covers all three: Documentary Journalism for journalism thinking, Questionnaire Design and Evaluation for a research tool, and Advanced Documentary Photography for making. Nothing starts before 11:30, so every morning is open, and Thursday and Friday have no classes. Mon/Wed run 11:30 to 4:15, with an hour to get from North Quad up to North Campus."
+ },
+ {
+  "key": "photo",
+  "load": "Middle",
+  "name": "The photographer's semester",
+  "ids": [
+   "ARTDES430",
+   "RCARTS369",
+   "WRITING201"
+  ],
+  "why": "Makes photography the semester: Advanced Documentary Photography, Photography III in the RC studio (Photography II meets in the same room at the same time), and The Art of the Photo Essay minicourse. That's six hours a week in the RC studio on top of North Campus on Mon/Wed. Questionnaire Design (Tue 1 to 3:30) would fit, though the walk from East Quad is tight. The trip takes the Photo Essay course's last session."
+ },
+ {
+  "key": "place",
+  "load": "Middle",
+  "name": "Place and planning",
+  "ids": [
+   "URP611",
+   "URP580",
+   "PUBPOL583",
+   "PSYCH711"
+  ],
+  "why": "Goes deep on planning and place. Mondays are one North Campus block: Radical Planning 11:30 to 1:00, then Metropolitan Growth and Governance in the same building. In the first half, Negotiation follows at the Ford School at 4:00. Questionnaire Design on Tuesday adds a method you can use on any of it. Thursday and Friday are free."
+ },
+ {
+  "key": "sprint",
+  "load": "Middle",
+  "name": "Sprint, then glide",
+  "ids": [
+   "IOE201",
+   "PUBPOL583",
+   "WRITING201",
+   "PSYCH711",
+   "BE635"
+  ],
+  "why": "Front-loads the term with half-term courses. Economic Decision Making, Negotiation, and The Art of the Photo Essay all end by March 5, so you carry about 11 class hours a week before the trip and only two courses after it, leaving April for writing and planning what comes next. Agentic Business Operations (Ross, Mon/Wed 10:20 to 12:40, first half) fits in place of Economic Decision Making. The trip takes the Photo Essay course's last session."
+ },
+ {
+  "key": "docpair",
+  "load": "Minimum",
+  "name": "Two days, two documentary courses",
+  "ids": [
+   "COMM458",
+   "ARTDES430"
+  ],
+  "why": "Classes on Monday and Wednesday only: Documentary Journalism late morning at North Quad, then Advanced Documentary Photography on North Campus. Tuesday through Friday hold nothing but the fellowship seminar, and the trip costs no sessions. The smallest load that still gives a creative practice structure and deadlines."
+ },
+ {
+  "key": "afternoons",
+  "load": "Minimum",
+  "name": "Mornings belong to training",
+  "ids": [
+   "PSYCH711",
+   "ANTHRCUL459"
+  ],
+  "why": "Two seminars, and nothing starts before noon: Questionnaire Design Tuesday 1:00 to 3:30, and Ethnographic Filmmaking Friday noon to 3:00. Every morning is free for training, and Monday, Wednesday and Thursday have no classes. One numbers-first and one observation-first way to understand a community."
+ },
+ {
+  "key": "director",
+  "load": "Minimum",
+  "name": "The manager's toolkit",
+  "ids": [
+   "PSYCH711",
+   "SW661"
+  ],
+  "why": "Two practical tools for anyone who runs an organization: Budgeting and Fiscal Management (Fri 9 to noon) and Questionnaire Design (Tue 1 to 3:30) for audience and member surveys. Monday, Wednesday and Thursday are clear."
+ }
+]

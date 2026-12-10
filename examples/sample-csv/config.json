@@ -1,0 +1,121 @@
+{
+  "page_title": "Spring 2027 schedule options (sample)",
+  "title": "Spring 2027: four schedules that fit",
+  "intro": "Sample data for a fictional campus. Each option is checked for overlaps, the walk between the east and west sides of campus, and a Tue/Thu afternoon library job.",
+  "term": {
+    "start": "2027-01-13",
+    "end": "2027-05-01",
+    "holidays": [
+      "2027-01-18"
+    ],
+    "breaks": [
+      {
+        "name": "Spring break",
+        "start": "2027-03-13",
+        "end": "2027-03-21"
+      }
+    ]
+  },
+  "away": [],
+  "days": [
+    "MO",
+    "TU",
+    "WE",
+    "TH",
+    "FR"
+  ],
+  "day_window": [
+    "08:00",
+    "21:00"
+  ],
+  "commitments": [
+    {
+      "id": "JOB",
+      "label": "Library job",
+      "days": "TU TH",
+      "start": "15:00",
+      "end": "18:00",
+      "place": "Main Library",
+      "bldg": "LIB",
+      "zone": "east"
+    }
+  ],
+  "alternatives": [
+    [
+      "ART150A",
+      "ART150B"
+    ]
+  ],
+  "lenses": [
+    {
+      "id": "core",
+      "label": "Required or core",
+      "color": "#1f5aa6",
+      "dark": "#5d95db"
+    },
+    {
+      "id": "skill",
+      "label": "Skill",
+      "color": "#0f7c74",
+      "dark": "#3fb3a8"
+    },
+    {
+      "id": "interest",
+      "label": "Interest",
+      "color": "#c2410c",
+      "dark": "#f0763f"
+    }
+  ],
+  "open_time": {
+    "label": "Open time",
+    "morning_if_first_after": "10:30",
+    "afternoon_if_last_before": "14:00"
+  },
+  "travel": {
+    "grace_min": 0,
+    "grace_label": "",
+    "unknown_gap": 30,
+    "zones": {
+      "east": {
+        "name": "East campus",
+        "within": 8
+      },
+      "west": {
+        "name": "West campus",
+        "within": 8
+      }
+    },
+    "between": {
+      "east|west": 15
+    },
+    "pairs": [
+      [
+        "LH",
+        "MATH",
+        5
+      ],
+      [
+        "LIB",
+        "HUM",
+        4
+      ]
+    ]
+  },
+  "notes": [
+    {
+      "h": "Sample data",
+      "p": "Courses, buildings and times here are invented to show how the planner handles lectures with separate lab or discussion meetings, two sections of one course, and a recurring job."
+    },
+    {
+      "h": "Commute rules used",
+      "p": "Buildings on the same side of campus are about 8 minutes apart; crossing between east and west takes about 15. Lecture Hall 1 to Math is 5 minutes."
+    }
+  ],
+  "sources": "Sources: sample shortlist.csv (fictional).",
+  "load_labels": {
+    "Full": "Full",
+    "Middle": "In between",
+    "Minimum": "Minimum"
+  },
+  "credits_note": "15 is a typical full load"
+}

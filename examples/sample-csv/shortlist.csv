@@ -1,0 +1,11 @@
+id,code,section,title,short,credits,instructor,school,lens,days,start,end,place,bldg,zone,first,until,note
+STAT220,STAT 220,,Introduction to Statistics,Intro Statistics,4,,Arts & Sciences,core,MWF,9:00 AM,9:50 AM,Lecture Hall 1,LH,east,,,
+STAT220,STAT 220,,Introduction to Statistics,Intro Statistics,4,,Arts & Sciences,core,Tu,2:00 PM,2:50 PM,Math 104,MATH,east,,,lab section
+ENG305,ENG 305,,Writing for Public Audiences,Public Writing,3,,Arts & Sciences,skill,TTh,11:00,12:15,Humanities 210,HUM,east,,,
+CS110,CS 110,,Programming for Everyone,Programming,3,,Engineering,skill,MW,13:00,14:15,Engineering 2,ENG,west,,,
+CS110,CS 110,,Programming for Everyone,Programming,3,,Engineering,skill,F,13:00,14:50,Computer Lab C,LAB,west,,,lab
+ART150A,ART 150,A,Drawing I,Drawing I (Mon/Wed),3,,School of Art,interest,MW,15:00,17:50,Art Building 3,ART,west,,,
+ART150B,ART 150,B,Drawing I,Drawing I (Tue/Thu),3,,School of Art,interest,TTh,9:00,11:50,Art Building 3,ART,west,,,
+ECON201,ECON 201,,Principles of Microeconomics,Microeconomics,3,,Arts & Sciences,core,TTh,9:30,10:45,Social Sciences 1,SOC,east,,,
+KIN140,KIN 140,,Climbing,Climbing,1,,Kinesiology,interest,W,7:30 PM,9:00 PM,Rec Center,REC,west,,,
+JOUR300,JOUR 300,,Data Journalism,Data Journalism,3,,Journalism,skill,Th,18:00,20:45,Media Center 5,MEDIA,east,2027-01-13,2027-03-05,first half of term

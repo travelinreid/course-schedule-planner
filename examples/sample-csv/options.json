@@ -1,0 +1,10 @@
+[
+ {"key": "core5", "load": "Full", "name": "Core plus climbing", "ids": ["STAT220", "ECON201", "ENG305", "CS110", "KIN140"],
+  "why": "Both core courses, both skills courses and a Wednesday-night climbing class. Tuesday and Thursday mornings are full, but the job still has a clean start at 3:00."},
+ {"key": "studio", "load": "Full", "name": "Room for the studio", "ids": ["STAT220", "ECON201", "ENG305", "CS110", "ART150A"],
+  "why": "Swaps climbing for Drawing I. Only the Mon/Wed section fits, because the Tue/Thu section collides with Microeconomics and Public Writing. Mondays and Wednesdays run until 5:50."},
+ {"key": "light", "load": "In between", "name": "Two days off", "ids": ["ECON201", "ENG305", "KIN140"],
+  "why": "Classes only on Tuesday, Wednesday evening and Thursday, which leaves Monday and Friday open for a second job or project work."},
+ {"key": "min", "load": "Minimum", "name": "Just the core", "ids": ["STAT220", "ECON201"],
+  "why": "The two required courses and nothing else. Statistics meets four days a week (three lectures and a lab), so the week still has structure."}
+]

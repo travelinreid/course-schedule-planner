@@ -1,0 +1,608 @@
+[
+ {
+  "id": "ARTDES430",
+  "code": "ARTDES 430",
+  "title": "Advanced Documentary Photography",
+  "short": "Adv. Documentary Photography",
+  "credits": 3,
+  "instructor": "Turner, Aaron",
+  "school": "Stamps (Art & Design)",
+  "lens": "making",
+  "first": "2027-01-13",
+  "until": "2027-04-27",
+  "meetings": [
+   {
+    "days": "MO WE",
+    "start": "14:00",
+    "end": "16:15",
+    "place": "2126 A&AB",
+    "bldg": "A&AB",
+    "zone": "N"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "ARTDES363",
+  "code": "ARTDES 363",
+  "title": "Podcast-topia",
+  "short": "Podcast-topia",
+  "credits": 3,
+  "instructor": "Davis, Amy",
+  "school": "Stamps (Art & Design)",
+  "lens": "making",
+  "first": "2027-01-15",
+  "until": "2027-04-27",
+  "meetings": [
+   {
+    "days": "FR",
+    "start": "08:30",
+    "end": "10:45",
+    "place": "2440 A&AB",
+    "bldg": "A&AB",
+    "zone": "N"
+   },
+   {
+    "days": "FR",
+    "start": "11:15",
+    "end": "13:30",
+    "place": "2440 A&AB",
+    "bldg": "A&AB",
+    "zone": "N"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "ARTDES321",
+  "code": "ARTDES 321",
+  "title": "Experiments with Text",
+  "short": "Experiments with Text",
+  "credits": 3,
+  "instructor": "Hixson, Steven",
+  "school": "Stamps (Art & Design)",
+  "lens": "making",
+  "first": "2027-01-14",
+  "until": "2027-04-27",
+  "meetings": [
+   {
+    "days": "TU TH",
+    "start": "11:15",
+    "end": "13:30",
+    "place": "2420 A&AB",
+    "bldg": "A&AB",
+    "zone": "N"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "RCARTS360",
+  "code": "RCARTS 360",
+  "title": "Photography II",
+  "short": "Photography II",
+  "credits": 4,
+  "instructor": "Wingfield, Isaac Christian",
+  "school": "LSA Residential College",
+  "lens": "making",
+  "first": "2027-01-14",
+  "until": "2027-04-27",
+  "meetings": [
+   {
+    "days": "TU TH",
+    "start": "10:00",
+    "end": "13:00",
+    "place": "B601 EQ",
+    "bldg": "EQ",
+    "zone": "C"
+   }
+  ],
+  "note": "Same studio and time as Photography III; take one"
+ },
+ {
+  "id": "RCARTS369",
+  "code": "RCARTS 369",
+  "title": "Photography III",
+  "short": "Photography III",
+  "credits": 4,
+  "instructor": "Wingfield, Isaac Christian",
+  "school": "LSA Residential College",
+  "lens": "making",
+  "first": "2027-01-14",
+  "until": "2027-04-27",
+  "meetings": [
+   {
+    "days": "TU TH",
+    "start": "10:00",
+    "end": "13:00",
+    "place": "B601 EQ",
+    "bldg": "EQ",
+    "zone": "C"
+   }
+  ],
+  "note": "Same studio and time as Photography II; take one"
+ },
+ {
+  "id": "ENVIRON434",
+  "code": "ENVIRON 434",
+  "title": "Poverty and the Environment in the US and Colombia: Learning through Podcast Creation",
+  "short": "Podcast: Poverty & Environment",
+  "credits": 3,
+  "instructor": "Askari, Emilia Shirin",
+  "school": "Program in the Environment",
+  "lens": "making",
+  "first": "2027-01-19",
+  "until": "2027-04-27",
+  "meetings": [
+   {
+    "days": "TU",
+    "start": "09:00",
+    "end": "12:00",
+    "place": "Remote",
+    "bldg": "",
+    "zone": "remote"
+   }
+  ],
+  "note": "Remote"
+ },
+ {
+  "id": "COMM458",
+  "code": "COMM 458",
+  "title": "Documentary Journalism: Representing Reality on the Screen",
+  "short": "Documentary Journalism",
+  "credits": 3,
+  "instructor": "Collings, Anthony C",
+  "school": "LSA Communication & Media",
+  "lens": "thesis",
+  "first": "2027-01-13",
+  "until": "2027-04-27",
+  "meetings": [
+   {
+    "days": "MO WE",
+    "start": "11:30",
+    "end": "13:00",
+    "place": "1110 NQ",
+    "bldg": "NQ",
+    "zone": "C"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "COMM327",
+  "code": "COMM 327",
+  "title": "Partners in Learning: Dialogue Across the Centuries",
+  "short": "Dialogue Across the Centuries",
+  "credits": 3,
+  "instructor": "Wollenberg, Rebecca Scharbach",
+  "school": "LSA Communication & Media",
+  "lens": "curiosity",
+  "first": "2027-01-13",
+  "until": "2027-04-27",
+  "meetings": [
+   {
+    "days": "MO WE",
+    "start": "10:00",
+    "end": "11:30",
+    "place": "4151 USB",
+    "bldg": "USB",
+    "zone": "C"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "FTVM403",
+  "code": "FTVM 403",
+  "title": "Television Sketch Comedy",
+  "short": "TV Sketch Comedy",
+  "credits": 4,
+  "instructor": "Burke, Michael Alexander",
+  "school": "LSA Film, TV & Media",
+  "lens": "making",
+  "first": "2027-01-13",
+  "until": "2027-04-27",
+  "meetings": [
+   {
+    "days": "WE FR",
+    "start": "09:00",
+    "end": "11:00",
+    "place": "1470 NQ",
+    "bldg": "NQ",
+    "zone": "C"
+   }
+  ],
+  "note": "Needs instructor permission"
+ },
+ {
+  "id": "FTVM404",
+  "code": "FTVM 404",
+  "title": "Topics in Media Production II: The Indie Lab II",
+  "short": "The Indie Lab II",
+  "credits": 4,
+  "instructor": "Marek, David Kenneth",
+  "school": "LSA Film, TV & Media",
+  "lens": "making",
+  "first": "2027-01-14",
+  "until": "2027-04-27",
+  "meetings": [
+   {
+    "days": "TU TH",
+    "start": "14:00",
+    "end": "16:00",
+    "place": "2275 NQ",
+    "bldg": "NQ",
+    "zone": "C"
+   }
+  ],
+  "note": "Second part of a sequence"
+ },
+ {
+  "id": "LAW417",
+  "code": "LAW 417",
+  "title": "Jurisprudence and Legal Theory",
+  "short": "Jurisprudence",
+  "credits": 2,
+  "instructor": "Yankah, Ekow N",
+  "school": "Law School",
+  "lens": "curiosity",
+  "first": "2027-01-18",
+  "until": "2027-04-21",
+  "meetings": [
+   {
+    "days": "MO",
+    "start": "16:30",
+    "end": "18:30",
+    "place": "Law Quad (room not listed)",
+    "bldg": "LAWQUAD",
+    "zone": "C"
+   }
+  ],
+  "note": "Room not listed"
+ },
+ {
+  "id": "EDUC626",
+  "code": "EDUC 626",
+  "title": "Principles of Software Design for Learning",
+  "short": "Software Design for Learning",
+  "credits": 3,
+  "instructor": "Quintana, Christopher Lee",
+  "school": "Marsal School of Education",
+  "lens": "skill",
+  "first": "2027-01-13",
+  "until": "2027-04-27",
+  "meetings": [
+   {
+    "days": "WE",
+    "start": "16:00",
+    "end": "19:00",
+    "place": "2218 SEB",
+    "bldg": "SEB",
+    "zone": "C"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "PUBPOL583",
+  "code": "PUBPOL 583",
+  "title": "Negotiation Basics for Public Policy",
+  "short": "Negotiation",
+  "credits": 1.5,
+  "instructor": "Hutchison, Jason Ray",
+  "school": "Ford School of Public Policy",
+  "lens": "skill",
+  "first": "2027-01-18",
+  "until": "2027-03-05",
+  "meetings": [
+   {
+    "days": "MO",
+    "start": "16:00",
+    "end": "18:50",
+    "place": "1230 WEILL",
+    "bldg": "WEILL",
+    "zone": "C"
+   }
+  ],
+  "note": "First half of term"
+ },
+ {
+  "id": "PSYCH711",
+  "code": "PSYCH 711",
+  "title": "Questionnaire Design and Evaluation",
+  "short": "Questionnaire Design",
+  "credits": 3,
+  "instructor": "Morales, Stephanie A. & Silber, Henning",
+  "school": "LSA Psychology",
+  "lens": "skill",
+  "first": "2027-01-19",
+  "until": "2027-04-27",
+  "meetings": [
+   {
+    "days": "TU",
+    "start": "13:00",
+    "end": "15:30",
+    "place": "Arranged",
+    "bldg": "",
+    "zone": "unknown"
+   }
+  ],
+  "note": "Room is \"arranged\""
+ },
+ {
+  "id": "WRITING201",
+  "code": "WRITING 201",
+  "title": "The Art of the Photo Essay (minicourse)",
+  "short": "The Photo Essay",
+  "credits": 1,
+  "instructor": "Karczynski, David Edward",
+  "school": "LSA Sweetland Writing Center",
+  "lens": "making",
+  "first": "2027-01-15",
+  "until": "2027-03-05",
+  "meetings": [
+   {
+    "days": "FR",
+    "start": "11:00",
+    "end": "13:00",
+    "place": "2175 NQ",
+    "bldg": "NQ",
+    "zone": "C"
+   }
+  ],
+  "note": "First half of term"
+ },
+ {
+  "id": "ENTR490",
+  "code": "ENTR 490",
+  "title": "Storytelling for Innovators",
+  "short": "Storytelling for Innovators",
+  "credits": 1,
+  "instructor": "Block, Erika",
+  "school": "Center for Entrepreneurship",
+  "lens": "skill",
+  "first": "2027-03-15",
+  "until": "2027-04-27",
+  "meetings": [
+   {
+    "days": "TU",
+    "start": "16:00",
+    "end": "18:00",
+    "place": "1437 MH",
+    "bldg": "MH",
+    "zone": "C"
+   }
+  ],
+  "note": "Second half of term"
+ },
+ {
+  "id": "IOE201",
+  "code": "IOE 201",
+  "title": "Economic Decision Making",
+  "short": "Economic Decision Making",
+  "credits": 2,
+  "instructor": "Grasman, Kellie",
+  "school": "Engineering (IOE)",
+  "lens": "skill",
+  "first": "2027-01-13",
+  "until": "2027-03-05",
+  "meetings": [
+   {
+    "days": "MO WE",
+    "start": "09:30",
+    "end": "11:30",
+    "place": "1610 IOE",
+    "bldg": "IOE",
+    "zone": "N"
+   }
+  ],
+  "note": "First half of term"
+ },
+ {
+  "id": "ACC711",
+  "code": "ACC 711",
+  "title": "Financial Statement Analysis I",
+  "short": "Financial Statement Analysis",
+  "credits": 2.25,
+  "instructor": "Yu, Gwen",
+  "school": "Ross School of Business",
+  "lens": "skill",
+  "first": "2027-01-13",
+  "until": "2027-03-01",
+  "meetings": [
+   {
+    "days": "MO WE",
+    "start": "14:10",
+    "end": "16:30",
+    "place": "B1560 BUS",
+    "bldg": "BUS",
+    "zone": "C"
+   }
+  ],
+  "note": "Ross Winter A"
+ },
+ {
+  "id": "BE635",
+  "code": "BE 635",
+  "title": "Behavioral Economics and Behavioral Operations Management",
+  "short": "Behavioral Economics",
+  "credits": 2.25,
+  "instructor": "Leider, Stephen G",
+  "school": "Ross School of Business",
+  "lens": "thesis",
+  "first": "2027-03-16",
+  "until": "2027-04-27",
+  "meetings": [
+   {
+    "days": "MO WE",
+    "start": "14:10",
+    "end": "16:30",
+    "place": "B0560 BUS",
+    "bldg": "BUS",
+    "zone": "C"
+   }
+  ],
+  "note": "Ross Winter B"
+ },
+ {
+  "id": "TO679",
+  "code": "TO 679",
+  "title": "Agentic Business Operations",
+  "short": "Agentic Business Operations",
+  "credits": 2.25,
+  "instructor": "Melville, Nigel P",
+  "school": "Ross School of Business",
+  "lens": "skill",
+  "first": "2027-01-13",
+  "until": "2027-03-01",
+  "meetings": [
+   {
+    "days": "MO WE",
+    "start": "10:20",
+    "end": "12:40",
+    "place": "B2560 BUS",
+    "bldg": "BUS",
+    "zone": "C"
+   }
+  ],
+  "note": "Ross Winter A"
+ },
+ {
+  "id": "SW661",
+  "code": "SW 661",
+  "title": "Budgeting and Fiscal Management",
+  "short": "Budgeting & Fiscal Mgmt",
+  "credits": 3,
+  "instructor": "Park, Sunggeun",
+  "school": "School of Social Work",
+  "lens": "skill",
+  "first": "2027-01-15",
+  "until": "2027-04-16",
+  "meetings": [
+   {
+    "days": "FR",
+    "start": "09:00",
+    "end": "12:00",
+    "place": "2752 SSWB",
+    "bldg": "SSWB",
+    "zone": "C"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "URP611",
+  "code": "URP 611",
+  "title": "Radical Planning",
+  "short": "Radical Planning",
+  "credits": 1.5,
+  "instructor": "Beebe, Chanel",
+  "school": "Taubman (Urban Planning)",
+  "lens": "thesis",
+  "first": "2027-01-18",
+  "until": "2027-04-27",
+  "meetings": [
+   {
+    "days": "MO",
+    "start": "11:30",
+    "end": "13:00",
+    "place": "1360 A&AB",
+    "bldg": "A&AB",
+    "zone": "N"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "URP580",
+  "code": "URP 580",
+  "title": "Metropolitan Growth and Governance",
+  "short": "Metro Growth & Governance",
+  "credits": 3,
+  "instructor": "Kinder, Kimberley Anne",
+  "school": "Taubman (Urban Planning)",
+  "lens": "thesis",
+  "first": "2027-01-13",
+  "until": "2027-04-27",
+  "meetings": [
+   {
+    "days": "MO WE",
+    "start": "13:00",
+    "end": "14:30",
+    "place": "2210 A&AB",
+    "bldg": "A&AB",
+    "zone": "N"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "ANTHRCUL459",
+  "code": "ANTHRCUL 459",
+  "title": "Ethnographic Filmmaking",
+  "short": "Ethnographic Filmmaking",
+  "credits": 3,
+  "instructor": "Lemon, Alaina",
+  "school": "LSA Anthropology",
+  "lens": "making",
+  "first": "2027-01-15",
+  "until": "2027-04-27",
+  "meetings": [
+   {
+    "days": "FR",
+    "start": "12:00",
+    "end": "15:00",
+    "place": "210 WH",
+    "bldg": "WH",
+    "zone": "C"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "id": "FTVM310a",
+  "code": "FTVM 310-001",
+  "title": "Screenwriting (Section 001)",
+  "short": "Screenwriting, Mon",
+  "credits": null,
+  "instructor": "Shere, Dan",
+  "school": "LSA Film, TV & Media",
+  "lens": "making",
+  "first": "2027-01-13",
+  "until": "2027-04-27",
+  "meetings": [
+   {
+    "days": "MO",
+    "start": "14:00",
+    "end": "17:00",
+    "place": "2437 MH",
+    "bldg": "MH",
+    "zone": "C"
+   }
+  ],
+  "note": "One of two sections; take one. Credits not listed"
+ },
+ {
+  "id": "FTVM310b",
+  "code": "FTVM 310-003",
+  "title": "Screenwriting (Section 003)",
+  "short": "Screenwriting, Wed eve",
+  "credits": null,
+  "instructor": "Prasad, Veerendra Kancharla",
+  "school": "LSA Film, TV & Media",
+  "lens": "making",
+  "first": "2027-01-13",
+  "until": "2027-04-27",
+  "meetings": [
+   {
+    "days": "WE",
+    "start": "18:00",
+    "end": "21:00",
+    "place": "1105 NQ",
+    "bldg": "NQ",
+    "zone": "C"
+   }
+  ],
+  "note": "One of two sections; take one. Credits not listed"
+ }
+]
